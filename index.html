@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planner & Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- CONTAINER 1: DAILY PLANNER (Unchanged) -->
+    <div id="planner-container" class="planner-container">
+        <header class="planner-header"><h1>DAILLY PLANNER</h1><div class="months-list"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div></header><section class="meta-section"><div class="tracker-group"><div class="mood-tracker"><p>Mood</p><div class="mood-icons"><span class="mood">😊</span><span class="mood">😐</span><span class="mood">😢</span></div></div><div class="weather-tracker"><p>Weather</p><div class="weather-icons"><span class="weather">☀️</span><span class="weather">☁️</span><span class="weather">🌧️</span><span class="weather">⚡️</span></div></div></div><div class="sleep-tracker"><p>Sleep: <span id="sleep-hours-display">8</span> hrs</p><input type="range" id="sleep-slider" min="0" max="24" value="8" step="0.5"></div><div class="date-group"><div class="date-selector"><label for="date-picker">DATE:</label><div class="date-nav"><button id="prev-day-btn" class="date-nav-btn">&lt;</button><input type="date" id="date-picker"><button id="next-day-btn" class="date-nav-btn">&gt;</button></div></div><div class="day-selector"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div></div></section><main class="planner-body"><div class="schedule-grid"></div><div class="side-panel"><div class="notes-section"><h3>Notes</h3><textarea id="notes-area"></textarea></div><div class="list-section"><h3>TO DO LIST</h3><div id="todo-list-container"></div></div><div class="list-section"><h3>SHOPING LIST</h3><div id="shopping-list-container"></div></div></div></main><footer class="planner-footer"><div class="nutrition-section"><h3>NUTRITION</h3><div class="nutrition-grid"><div class="nutrition-item"><span>Breakfast</span><input type="text"/></div><div class="nutrition-item"><span>Lunch</span><input type="text"/></div><div class="nutrition-item"><span>Dinner</span><input type="text"/></div></div></div><div class="water-tracker"><h3>WATER TRACKER</h3><div id="water-tracker-container"></div></div></footer>
+    </div>
+
+    <!-- CONTAINER 2: HABIT TRACKER (Unchanged) -->
+    <div id="habit-tracker-container" class="planner-container hidden">
+        <header class="planner-header"><h1>Habit Tracker</h1><input type="text" id="habit-month-input" placeholder="Enter Month..."></header><main id="habit-tracker-body"></main><footer id="habit-stats-container" class="habit-stats"></footer>
+    </div>
+    
+    <!-- CONTAINER 3: NOTES PAGE (Unchanged) -->
+    <div id="notes-page-container" class="planner-container hidden">
+        <header class="notes-page-header">
+            <div class="notes-meta-info">
+                <div class="notes-date-input">
+                    <span>date</span>
+                    <input type="text" id="notes-day-input" maxlength="2" placeholder="dd"> /
+                    <input type="text" id="notes-month-input" maxlength="2" placeholder="mm">
+                </div>
+                <div class="notes-day-selector">
+                    <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+                </div>
+            </div>
+            <input type="text" id="notes-title" placeholder="theic">
+        </header>
+        <main class="notes-page-main">
+            <textarea id="notes-page-area" placeholder="Σε εφαρμογή τίθεται η νέα διαδικασία..."></textarea>
+        </main>
+    </div>
+
+    <!-- MAIN CONTROLS (Unchanged) -->
+    <div class="controls">
+        <button id="view-planner-btn" class="view-btn active">Daily Planner</button>
+        <button id="view-tracker-btn" class="view-btn">Habit Tracker</button>
+        <button id="view-notes-btn" class="view-btn">Notes</button>
+        <button id="export-png-btn">Export as PNG</button>
+        <button id="clear-btn">Clear Current View</button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
